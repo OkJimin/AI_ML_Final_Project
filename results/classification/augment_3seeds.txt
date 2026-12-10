@@ -1,0 +1,32 @@
+raw_xyz cnn 42 | 5-fold CV  window accuracy 0.867  |  video accuracy (majority vote) 0.933
+raw_xyz cnn 1 | 5-fold CV  window accuracy 0.748  |  video accuracy (majority vote) 0.933
+raw_xyz cnn 2 | 5-fold CV  window accuracy 0.818  |  video accuracy (majority vote) 1.000
+raw_xyz gru 42 | 5-fold CV  window accuracy 0.783  |  video accuracy (majority vote) 0.933
+raw_xyz gru 1 | 5-fold CV  window accuracy 0.785  |  video accuracy (majority vote) 0.867
+raw_xyz gru 2 | 5-fold CV  window accuracy 0.781  |  video accuracy (majority vote) 0.933
+refined_xyz cnn 42 | 5-fold CV  window accuracy 0.872  |  video accuracy (majority vote) 0.933
+refined_xyz cnn 1 | 5-fold CV  window accuracy 0.804  |  video accuracy (majority vote) 0.933
+refined_xyz cnn 2 | 5-fold CV  window accuracy 0.828  |  video accuracy (majority vote) 0.933
+refined_xyz gru 42 | 5-fold CV  window accuracy 0.820  |  video accuracy (majority vote) 1.000
+refined_xyz gru 1 | 5-fold CV  window accuracy 0.800  |  video accuracy (majority vote) 0.933
+refined_xyz gru 2 | 5-fold CV  window accuracy 0.800  |  video accuracy (majority vote) 1.000
+raw_eng cnn 42 | 5-fold CV  window accuracy 0.814  |  video accuracy (majority vote) 0.933
+raw_eng cnn 1 | 5-fold CV  window accuracy 0.790  |  video accuracy (majority vote) 0.933
+raw_eng cnn 2 | 5-fold CV  window accuracy 0.834  |  video accuracy (majority vote) 1.000
+raw_eng gru 42 | 5-fold CV  window accuracy 0.755  |  video accuracy (majority vote) 0.867
+raw_eng gru 1 | 5-fold CV  window accuracy 0.786  |  video accuracy (majority vote) 0.867
+raw_eng gru 2 | 5-fold CV  window accuracy 0.832  |  video accuracy (majority vote) 1.000
+target_eng cnn 42 | 5-fold CV  window accuracy 0.748  |  video accuracy (majority vote) 0.867
+target_eng cnn 1 | 5-fold CV  window accuracy 0.797  |  video accuracy (majority vote) 0.933
+target_eng cnn 2 | 5-fold CV  window accuracy 0.832  |  video accuracy (majority vote) 0.933
+target_eng gru 42 | 5-fold CV  window accuracy 0.800  |  video accuracy (majority vote) 0.867
+target_eng gru 1 | 5-fold CV  window accuracy 0.855  |  video accuracy (majority vote) 1.000
+target_eng gru 2 | 5-fold CV  window accuracy 0.858  |  video accuracy (majority vote) 1.000
+refined_eng cnn 42 | 5-fold CV  window accuracy 0.802  |  video accuracy (majority vote) 0.867
+refined_eng cnn 1 | 5-fold CV  window accuracy 0.785  |  video accuracy (majority vote) 0.867
+refined_eng cnn 2 | 5-fold CV  window accuracy 0.853  |  video accuracy (majority vote) 1.000
+refined_eng gru 42 | 5-fold CV  window accuracy 0.839  |  video accuracy (majority vote) 1.000
+refined_eng gru 1 | 5-fold CV  window accuracy 0.788  |  video accuracy (majority vote) 1.000
+refined_eng gru 2 | 5-fold CV  window accuracy 0.786  |  video accuracy (majority vote) 0.933
+
+[exited with code 0]

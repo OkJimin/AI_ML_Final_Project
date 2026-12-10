@@ -1,0 +1,13 @@
+mediapipe==0.10.21
+opencv-python==4.11.0.86
+protobuf==4.25.3
+numpy<2
+pandas
+scipy
+matplotlib
+tqdm
+yt-dlp
+imageio
+imageio-ffmpeg
+torch
+viser

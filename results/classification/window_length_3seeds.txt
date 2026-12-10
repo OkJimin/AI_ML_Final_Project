@@ -1,0 +1,12 @@
+refined_body gru none 42 | 5-fold CV  window accuracy 0.928  |  video accuracy (majority vote) 1.000
+refined_body gru none 1 | 5-fold CV  window accuracy 0.920  |  video accuracy (majority vote) 1.000
+refined_body gru none 2 | 5-fold CV  window accuracy 0.917  |  video accuracy (majority vote) 1.000
+refined_body cnn none 42 | 5-fold CV  window accuracy 0.872  |  video accuracy (majority vote) 0.933
+refined_body cnn none 1 | 5-fold CV  window accuracy 0.976  |  video accuracy (majority vote) 1.000
+refined_body cnn none 2 | 5-fold CV  window accuracy 0.907  |  video accuracy (majority vote) 1.000
+refined_body_2s gru none 42 | 5-fold CV  window accuracy 0.955  |  video accuracy (majority vote) 1.000
+refined_body_2s gru none 1 | 5-fold CV  window accuracy 0.932  |  video accuracy (majority vote) 1.000
+refined_body_2s gru none 2 | 5-fold CV  window accuracy 0.958  |  video accuracy (majority vote) 1.000
+refined_body_2s cnn none 42 | 5-fold CV  window accuracy 0.953  |  video accuracy (majority vote) 1.000
+refined_body_2s cnn none 1 | 5-fold CV  window accuracy 0.991  |  video accuracy (majority vote) 1.000
+refined_body_2s cnn none 2 | 5-fold CV  window accuracy 0.944  |  video accuracy (majority vote) 1.000

@@ -1,0 +1,137 @@
+{
+  "data": "raw_eng",
+  "model": "gru",
+  "augment": true,
+  "seed": 42,
+  "window_acc": 0.7548161120840631,
+  "video_acc": 0.8666666666666667,
+  "confusion": [
+    [
+      140,
+      19,
+      12
+    ],
+    [
+      8,
+      152,
+      25
+    ],
+    [
+      36,
+      40,
+      139
+    ]
+  ],
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "videos": [
+    {
+      "fold": 0,
+      "video": "jumping_jack_05",
+      "label": "jumping_jack",
+      "window_acc": 1.0,
+      "video_pred": "jumping_jack"
+    },
+    {
+      "fold": 0,
+      "video": "lunge_04",
+      "label": "lunge",
+      "window_acc": 0.9444444444444444,
+      "video_pred": "lunge"
+    },
+    {
+      "fold": 0,
+      "video": "squat_03",
+      "label": "squat",
+      "window_acc": 0.9090909090909091,
+      "video_pred": "squat"
+    },
+    {
+      "fold": 1,
+      "video": "jumping_jack_03",
+      "label": "jumping_jack",
+      "window_acc": 1.0,
+      "video_pred": "jumping_jack"
+    },
+    {
+      "fold": 1,
+      "video": "lunge_01",
+      "label": "lunge",
+      "window_acc": 0.75,
+      "video_pred": "lunge"
+    },
+    {
+      "fold": 1,
+      "video": "squat_05",
+      "label": "squat",
+      "window_acc": 0.4827586206896552,
+      "video_pred": "lunge"
+    },
+    {
+      "fold": 2,
+      "video": "jumping_jack_04",
+      "label": "jumping_jack",
+      "window_acc": 0.6037735849056604,
+      "video_pred": "jumping_jack"
+    },
+    {
+      "fold": 2,
+      "video": "lunge_02",
+      "label": "lunge",
+      "window_acc": 0.75,
+      "video_pred": "lunge"
+    },
+    {
+      "fold": 2,
+      "video": "squat_01",
+      "label": "squat",
+      "window_acc": 0.8387096774193549,
+      "video_pred": "squat"
+    },
+    {
+      "fold": 3,
+      "video": "jumping_jack_02",
+      "label": "jumping_jack",
+      "window_acc": 0.6153846153846154,
+      "video_pred": "jumping_jack"
+    },
+    {
+      "fold": 3,
+      "video": "lunge_03",
+      "label": "lunge",
+      "window_acc": 0.4117647058823529,
+      "video_pred": "squat"
+    },
+    {
+      "fold": 3,
+      "video": "squat_02",
+      "label": "squat",
+      "window_acc": 1.0,
+      "video_pred": "squat"
+    },
+    {
+      "fold": 4,
+      "video": "jumping_jack_01",
+      "label": "jumping_jack",
+      "window_acc": 1.0,
+      "video_pred": "jumping_jack"
+    },
+    {
+      "fold": 4,
+      "video": "lunge_05",
+      "label": "lunge",
+      "window_acc": 0.9166666666666666,
+      "video_pred": "lunge"
+    },
+    {
+      "fold": 4,
+      "video": "squat_04",
+      "label": "squat",
+      "window_acc": 0.5411764705882353,
+      "video_pred": "squat"
+    }
+  ]
+}

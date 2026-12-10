@@ -1,0 +1,10 @@
+label,stage,detection,jitter,bone_cv,clamped,jumps,max_air
+jumping_jack,Raw,93.508,15.204,7.890,,,
+jumping_jack,Height-corrected,93.508,16.911,7.890,0.042,0.000,0.000
+jumping_jack,Refined,100.000,7.981,0.000,0.000,16.400,8.796
+lunge,Raw,97.596,7.973,7.095,,,
+lunge,Height-corrected,97.596,10.018,7.075,0.754,0.000,0.000
+lunge,Refined,100.000,4.498,0.000,0.000,2.200,1.995
+squat,Raw,94.103,7.894,10.548,,,
+squat,Height-corrected,94.103,9.215,10.568,1.808,0.000,0.000
+squat,Refined,100.000,3.499,0.000,0.000,2.400,14.693

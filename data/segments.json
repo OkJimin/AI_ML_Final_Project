@@ -1,0 +1,135 @@
+{
+  "_note": "Active exercise segments in seconds of the original video. Frames outside them are treated like undetected frames (windows with < 80 % usable frames are dropped). Clips not listed are used whole.",
+  "_criterion": "Decided for all 15 clips from the video frames and motion curves only, before and without looking at model predictions (review date 2026-12-08). KEEP: the person performs the labelled exercise, including variants of it (low-impact, side view, held positions, slow tempo) and short breaks. REMOVE: any non-exercise stretch of >= 2 s: talking / standing intros and outros, standing pauses between reps or sets, demonstrations of something else (e.g. arm-only explanation). Boundaries at the start of the movement / end of the return, rounded to 0.5 s. Title cards and undetected frames are already handled by the detection mask. Body cut off by the image border is handled separately (valid_mask in p2_create_dataset.py).",
+  "jumping_jack_02": {
+    "segments": [
+      [
+        3.0,
+        5.5
+      ],
+      [
+        9.5,
+        14.0
+      ]
+    ],
+    "reason": "Tip video. 0-3 s: arm-only explanation; 5.5-9.5 s: stands with feet apart and explains (points)."
+  },
+  "jumping_jack_04": {
+    "segments": [
+      [
+        9.5,
+        27.0
+      ]
+    ],
+    "reason": "0-9.5 s: talking intro. Pauses inside (about 12-13.5 s, 21-22.5 s) are < 2 s and kept; low-impact jacks from 22.5 s are kept."
+  },
+  "lunge_04": {
+    "segments": [
+      [
+        4.5,
+        7.0
+      ],
+      [
+        10.0,
+        13.0
+      ]
+    ],
+    "reason": "Coaching video with only 2 lunges. 0-4.5 s talking, 7-10 s standing and talking, 13-19 s talking."
+  },
+  "lunge_05": {
+    "segments": [
+      [
+        15.0,
+        25.0
+      ],
+      [
+        28.0,
+        38.5
+      ]
+    ],
+    "reason": "4-15 s: standing intro. 25-28 s: standing pause. 38.5-40.5 s: standing outro. 15-25 s is a held / slow lunge and is kept."
+  },
+  "squat_01": {
+    "segments": [
+      [
+        4.0,
+        16.2
+      ]
+    ],
+    "reason": "0-4 s: standing (arms down, then hands up) before the first rep."
+  },
+  "squat_04": {
+    "segments": [
+      [
+        20.0,
+        42.5
+      ]
+    ],
+    "reason": "0-20 s: standing and explaining (hands on hips, then arms forward); after 42.5 s: outro. Close-up shots inside are removed by the body-cut-off rule."
+  },
+  "squat_05": {
+    "segments": [
+      [
+        11.0,
+        15.0
+      ],
+      [
+        21.0,
+        24.5
+      ],
+      [
+        27.5,
+        32.2
+      ]
+    ],
+    "reason": "Slow reps with long standing pauses: 2.4-11 s, 15-21 s and 24.5-27.5 s are standing with caption text."
+  },
+  "_test_review": "Test clips were reviewed on 2026-12-09 with the same rule and the same contact sheets, before any model prediction on them. Clips in _test_rejected break the selection conditions of the plan and are not used for the final evaluation.",
+  "_test_rejected": {
+    "squat_t02": "SaturnoMovement: two people in frame (0-9 s, 53-60 s), split screens with several people, close-ups of the feet; tutorial on mobility rather than a squat set.",
+    "lunge_t02": "Lotus Training: small letterboxed phone video, only ~3 walking lunges, then a text card; the person leaves the frame at 11-14 s."
+  },
+  "squat_t01": {
+    "segments": [
+      [
+        0.0,
+        4.0
+      ],
+      [
+        6.0,
+        19.4
+      ]
+    ],
+    "reason": "FightCamp: edited tutorial, front view 0-10 s then side view and close-ups (close-ups removed by the body-cut-off rule). 4-6 s standing with caption (> 2 s)."
+  },
+  "jumping_jack_t01": {
+    "segments": [
+      [
+        3.8,
+        11.5
+      ]
+    ],
+    "reason": "Death Fitness: 0-3.8 s standing intro with title; about 4 slow reps (fewer than the 5 the plan asks for: kept but noted); after 11.5 s logo card."
+  },
+  "squat_t03": {
+    "segments": [
+      [
+        0.0,
+        3.5
+      ],
+      [
+        8.5,
+        20.5
+      ],
+      [
+        39.0,
+        66.5
+      ],
+      [
+        72.0,
+        76.8
+      ]
+    ],
+    "reason": "KevTheTrainer: edited tutorial. 3.5-8.5 s close-ups / blur; 20.5-39 s standing and explaining with leg close-ups; 66.5-72 s standing and talking (> 2 s). 15-20 s barbell squat variations and 60-66 s held squat are squats and are kept. Leg close-ups inside the kept parts are removed by the body-cut-off rule."
+  }
+}

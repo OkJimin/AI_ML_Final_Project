@@ -1,0 +1,18 @@
+  weak: jumping_jack_05  window acc 0.56 -> video pred jumping_jack
+  weak: lunge_02         window acc 0.71 -> video pred lunge
+  weak: lunge_03         window acc 0.60 -> video pred lunge
+5-fold CV  window accuracy 0.896  |  video accuracy (majority vote) 0.933
+  weak: jumping_jack_05  window acc 0.41 -> video pred lunge
+  weak: lunge_03         window acc 0.73 -> video pred lunge
+5-fold CV  window accuracy 0.923  |  video accuracy (majority vote) 1.000
+  weak: jumping_jack_05  window acc 0.62 -> video pred jumping_jack
+  weak: lunge_03         window acc 0.53 -> video pred lunge
+Scored frames (covered in every run): 6045  (3.4 min)
+
+run                       k         frame acc  flips/min
+refined_body_2s_mlp       1      0.912 ± 0.022        2.1
+refined_body_2s_mlp       5      0.916 ± 0.017        1.5
+refined_body_2s_cnn       1      0.970 ± 0.024        0.8
+refined_body_2s_cnn       5      0.976 ± 0.021        0.2
+refined_body_2s_gru       1      0.969 ± 0.019        2.1
+refined_body_2s_gru       5      0.978 ± 0.022        0.9

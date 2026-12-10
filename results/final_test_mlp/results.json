@@ -1,0 +1,390 @@
+{
+  "setup": {
+    "data": "refined_body_2s",
+    "model": "mlp",
+    "smooth": 5,
+    "seeds": [
+      42,
+      1,
+      2
+    ],
+    "epochs": 40,
+    "train_windows": 337,
+    "rejected_test_clips": [
+      "lunge_t02",
+      "squat_t02"
+    ]
+  },
+  "summary": {
+    "window_acc_raw": [
+      0.9433106575963719,
+      0.008559902987835268
+    ],
+    "window_acc": [
+      0.9512471655328798,
+      0.0019637764258149918
+    ],
+    "frame_acc": [
+      0.9464646464646466,
+      0.006308078786260987
+    ],
+    "video_acc": [
+      1.0,
+      0.0
+    ]
+  },
+  "confusion_windows_3seeds": [
+    [
+      276,
+      0,
+      0
+    ],
+    [
+      0,
+      318,
+      0
+    ],
+    [
+      24,
+      19,
+      245
+    ]
+  ],
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "per_seed": [
+    {
+      "seed": 42,
+      "window_acc_raw": 0.935374149659864,
+      "window_acc": 0.9489795918367347,
+      "frame_acc": 0.9393939393939394,
+      "video_acc": 1.0,
+      "confusion_windows": [
+        [
+          92,
+          0,
+          0
+        ],
+        [
+          0,
+          106,
+          0
+        ],
+        [
+          9,
+          6,
+          81
+        ]
+      ],
+      "videos": [
+        {
+          "video": "jumping_jack_t01",
+          "label": "jumping_jack",
+          "windows": 13,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "jumping_jack",
+          "pred_share": {
+            "jumping_jack": 1.0,
+            "lunge": 0.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "jumping_jack_t02",
+          "label": "jumping_jack",
+          "windows": 79,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "jumping_jack",
+          "pred_share": {
+            "jumping_jack": 1.0,
+            "lunge": 0.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "lunge_t01",
+          "label": "lunge",
+          "windows": 38,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "lunge",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 1.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "lunge_t03",
+          "label": "lunge",
+          "windows": 68,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "lunge",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 1.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "squat_t01",
+          "label": "squat",
+          "windows": 28,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "squat",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 0.0,
+            "squat": 1.0
+          }
+        },
+        {
+          "video": "squat_t03",
+          "label": "squat",
+          "windows": 68,
+          "window_acc_raw": 0.7205882352941176,
+          "window_acc": 0.7794117647058824,
+          "frame_acc": 0.7674418604651163,
+          "video_pred": "squat",
+          "pred_share": {
+            "jumping_jack": 0.1323529411764706,
+            "lunge": 0.08823529411764706,
+            "squat": 0.7794117647058824
+          }
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "window_acc_raw": 0.9421768707482994,
+      "window_acc": 0.9523809523809523,
+      "frame_acc": 0.9515151515151515,
+      "video_acc": 1.0,
+      "confusion_windows": [
+        [
+          92,
+          0,
+          0
+        ],
+        [
+          0,
+          106,
+          0
+        ],
+        [
+          7,
+          7,
+          82
+        ]
+      ],
+      "videos": [
+        {
+          "video": "jumping_jack_t01",
+          "label": "jumping_jack",
+          "windows": 13,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "jumping_jack",
+          "pred_share": {
+            "jumping_jack": 1.0,
+            "lunge": 0.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "jumping_jack_t02",
+          "label": "jumping_jack",
+          "windows": 79,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "jumping_jack",
+          "pred_share": {
+            "jumping_jack": 1.0,
+            "lunge": 0.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "lunge_t01",
+          "label": "lunge",
+          "windows": 38,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "lunge",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 1.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "lunge_t03",
+          "label": "lunge",
+          "windows": 68,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "lunge",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 1.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "squat_t01",
+          "label": "squat",
+          "windows": 28,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "squat",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 0.0,
+            "squat": 1.0
+          }
+        },
+        {
+          "video": "squat_t03",
+          "label": "squat",
+          "windows": 68,
+          "window_acc_raw": 0.75,
+          "window_acc": 0.7941176470588235,
+          "frame_acc": 0.813953488372093,
+          "video_pred": "squat",
+          "pred_share": {
+            "jumping_jack": 0.10294117647058823,
+            "lunge": 0.10294117647058823,
+            "squat": 0.7941176470588235
+          }
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "window_acc_raw": 0.9523809523809523,
+      "window_acc": 0.9523809523809523,
+      "frame_acc": 0.9484848484848485,
+      "video_acc": 1.0,
+      "confusion_windows": [
+        [
+          92,
+          0,
+          0
+        ],
+        [
+          0,
+          106,
+          0
+        ],
+        [
+          8,
+          6,
+          82
+        ]
+      ],
+      "videos": [
+        {
+          "video": "jumping_jack_t01",
+          "label": "jumping_jack",
+          "windows": 13,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "jumping_jack",
+          "pred_share": {
+            "jumping_jack": 1.0,
+            "lunge": 0.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "jumping_jack_t02",
+          "label": "jumping_jack",
+          "windows": 79,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "jumping_jack",
+          "pred_share": {
+            "jumping_jack": 1.0,
+            "lunge": 0.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "lunge_t01",
+          "label": "lunge",
+          "windows": 38,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "lunge",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 1.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "lunge_t03",
+          "label": "lunge",
+          "windows": 68,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "lunge",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 1.0,
+            "squat": 0.0
+          }
+        },
+        {
+          "video": "squat_t01",
+          "label": "squat",
+          "windows": 28,
+          "window_acc_raw": 1.0,
+          "window_acc": 1.0,
+          "frame_acc": 1.0,
+          "video_pred": "squat",
+          "pred_share": {
+            "jumping_jack": 0.0,
+            "lunge": 0.0,
+            "squat": 1.0
+          }
+        },
+        {
+          "video": "squat_t03",
+          "label": "squat",
+          "windows": 68,
+          "window_acc_raw": 0.7941176470588235,
+          "window_acc": 0.7941176470588235,
+          "frame_acc": 0.8023255813953488,
+          "video_pred": "squat",
+          "pred_share": {
+            "jumping_jack": 0.11764705882352941,
+            "lunge": 0.08823529411764706,
+            "squat": 0.7941176470588235
+          }
+        }
+      ]
+    }
+  ]
+}
