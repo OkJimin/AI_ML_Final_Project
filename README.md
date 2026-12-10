@@ -35,6 +35,14 @@ python scripts/p8_figures.py                      # confusion matrices -> result
 
 `p6_final_test.py` saves the final model as `checkpoints/final_refined_body_2s_gru.pth` (included).
 
+**Reproducibility.** The numbers in this README and the report were produced on GPU
+(Python 3.14, torch 2.11 + CUDA 12.8); rerunning there gives the same values. All steps above were also
+rerun from a fresh clone in the Python 3.10 CPU environment from section 1 (about 70 min in total).
+The dataset comes out identical, and the GRU numbers stay within their ± ranges
+(CV frame acc 0.978 and test frame acc 0.935 unchanged, video acc 6/6). CPU and GPU arithmetic
+differ slightly, so single values can move: the baseline MLP is the most sensitive
+(CV frame acc 0.916 → 0.940 on CPU, test 0.946 → 0.945).
+
 ## 3. Demo
 
 ```bash
