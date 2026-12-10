@@ -221,9 +221,9 @@ squat 237 / 288 (40 → jumping jack, 11 → lunge).
 
 Final model for the demo: `checkpoints/final_refined_body_2s_gru.pth` (seed 42; `p4_predict.py` default).
 
-Demo video: `results/demo/demo.mp4` (1:48, `scripts/p7_demo_video.py`). It shows the 6 test clips with the
+Demo video: `results/demo/demo.mp4` (1:37, `scripts/p7_demo_video.py`). It shows the 6 test clips with the
 skeleton, true label, prediction and class probabilities on every frame, and a prediction timeline;
-the last part shows the squat_t03 failures. Predictions are offline (a 2 s window looks ~1 s ahead).
+the last part shows the squat_t03 failures. No model explanation in the video (course rule). Predictions are offline (a 2 s window looks ~1 s ahead).
 
 ## 8. Baseline MLP on the final setting (2026-12-10)
 

@@ -44,6 +44,7 @@ python scripts/p4_predict.py data/test_processed/lunge/lunge_t01_refined.npy
 # demo video with labels on every frame: needs the test videos, downloaded locally first
 python scripts/p1_create_raw_keypoints.py --test --only squat_t01 squat_t03 jumping_jack_t01 jumping_jack_t02 lunge_t01 lunge_t03
 python scripts/p7_demo_video.py                   # -> results/demo/demo.mp4
+python scripts/p9_report_figures.py               # report figures -> results/report_figures (needs the videos)
 ```
 
 Videos (source and demo) are not in the repository.
