@@ -2,6 +2,7 @@
 Final evaluation on the independent test videos (run once).
 
     python scripts/p6_final_test.py
+    python scripts/p6_final_test.py --self    # self-filmed clips (scripts/p10_self_test.py) instead
 
 Frozen setup, chosen by cross-validation on the 15 training videos only
 (results/classification/SUMMARY.md, sections 3-6):
@@ -64,15 +65,20 @@ def confusion(y, p, n):
 
 
 def main():
-    global MODEL, OUT, CKPT
+    global MODEL, OUT, CKPT, TEST_DIR
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=MODEL, choices=["gru", "cnn", "mlp"])
+    ap.add_argument("--self", dest="self_clips", action="store_true",
+                    help="evaluate the self-filmed clips in data/self_processed (results/final_test_self*)")
     args = ap.parse_args()
     if args.model != MODEL:
         MODEL = args.model
         OUT = OUT.parent / f"final_test_{MODEL}"
         CKPT = CKPT.parent / f"final_refined_body_2s_{MODEL}.pth"
+    if args.self_clips:
+        TEST_DIR = ROOT / "data" / "self_processed"
+        OUT = OUT.parent / f"{OUT.name}_self"
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     d = np.load(DATA / "all.npz")
     X, y = d["X"], d["y"]
@@ -98,7 +104,7 @@ def main():
         model.eval()
         mean_t = torch.tensor(mean, dtype=torch.float32, device=device)
         std_t = torch.tensor(std, dtype=torch.float32, device=device)
-        if seed == SEEDS[0]:
+        if seed == SEEDS[0] and not args.self_clips:     # --self reuses the same training run
             CKPT.parent.mkdir(parents=True, exist_ok=True)
             torch.save({"state_dict": {k: v.cpu() for k, v in model.state_dict().items()}, "model": MODEL,
                         "labels": labels, "mean": mean, "std": std, "meta": meta,
@@ -161,7 +167,9 @@ def main():
     lines = ["# Final test result", "",
              f"Setup: refined keypoints, body features, 2 s windows, {MODEL.upper()}, {p3.EPOCHS} epochs (last epoch), "
              f"smoothing k = {SMOOTH}; trained on all 15 training videos ({len(X)} windows); seeds {SEEDS}.",
-             f"Test: {len(test)} videos from channels not used in training; rejected before evaluation: {', '.join(rejected)}.", "",
+             (f"Test: {len(test)} clips cut from one self-filmed video (scripts/p10_self_test.py); "
+              "the person, room and camera are not in the training data." if args.self_clips else
+              f"Test: {len(test)} videos from channels not used in training; rejected before evaluation: {', '.join(rejected)}."), "",
              "| metric | mean ± std (3 seeds) |", "|---|---|"]
     for k, lab in [("frame_acc", "frame accuracy (smoothed)"), ("window_acc", "window accuracy (smoothed)"),
                    ("window_acc_raw", "window accuracy (no smoothing)"), ("video_acc", "video accuracy (mean probability)")]:

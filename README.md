@@ -31,6 +31,8 @@ python scripts/p5_smoothing.py --runs refined_body_2s_mlp refined_body_2s_gru --
 python scripts/p6_final_test.py                   # train on all 15 videos (3 seeds), evaluate the test videos once
 python scripts/p6_final_test.py --model mlp       # baseline MLP on the same test videos (comparison only)
 python scripts/p8_figures.py                      # confusion matrices -> results/confusion_matrix*.png
+python scripts/p10_self_test.py                   # self-filmed video: keypoints -> 4 clips -> data/self_processed
+python scripts/p6_final_test.py --self            # same frozen setup on the self-filmed clips (also --model mlp)
 ```
 
 `p6_final_test.py` saves the final model as `checkpoints/final_refined_body_2s_gru.pth` (included).
@@ -64,12 +66,24 @@ Videos (source and demo) are not in the repository.
 | 5-fold CV, frame accuracy (smoothed) | 0.916 ± 0.017 | **0.978 ± 0.022** |
 | Test (6 unseen videos), frame accuracy (smoothed) | 0.946 ± 0.006 | 0.935 ± 0.008 |
 | Test, video accuracy | 6 / 6 | 6 / 6 |
+| Self-filmed video (4 clips), frame accuracy (smoothed) | 0.987 ± 0.013 | **1.000 ± 0.000** |
+| Self-filmed, clip accuracy | 4 / 4 | 4 / 4 |
 
 Mean ± std over 3 seeds. All test errors are in one edited tutorial (squat_t03: standing pauses,
 zoom cuts, a barbell squat with the hands up → jumping jack). On the test set the baseline is
 slightly better, entirely on squat_t03; the GRU was chosen by cross-validation before testing.
 Confusion matrices: `results/confusion_matrix.png`, `results/confusion_matrix_baseline.png`.
 Every experiment (diagnosis → change → result): `results/classification/SUMMARY.md`.
+
+**Self-filmed video.** One 47 s phone video of the author (new person, room, camera and clothes:
+a winter jacket) in one take: jumping jacks, squats seen from the side, lunges (side view) and
+squats facing the camera, cut into four clips by `scripts/p10_self_test.py`. The GRU is correct on
+every window of all four clips; the MLP misses part of the front-view squat (→ jumping jack).
+19–26 s was first mislabelled as lunges and corrected to side-view squats from the author's account
+(details: `results/classification/SUMMARY.md`, section 9).
+Results: `results/final_test_self/`, `results/final_test_mlp_self/`. The video is not in the
+repository; its keypoints are (`data/self_keypoints/self_01.npz`). The face is pixelated in the
+report figure and the demo (`hide_face` in `p10_self_test.py`).
 
 ## Classification details
 
@@ -153,6 +167,7 @@ The `.csv` files (`frame, landmark, x, y, z, visibility`) can be loaded directly
 | jumping_jack_t02 | Horton Barbell | https://www.youtube.com/watch?v=Nm3cNG94bEs |
 | lunge_t01 | StrengthLog | https://www.youtube.com/watch?v=lZ7sW0sW9K8 |
 | lunge_t03 | Live Lean TV | https://www.youtube.com/watch?v=B7VQJiVv3xw |
+| jumping_jack_s01 / squat_s01 / lunge_s01 / squat_s02 | self-filmed (author), one video | – |
 
 squat_t02 and lunge_t02 were downloaded but rejected before evaluation (see `data/segments.json`).
 

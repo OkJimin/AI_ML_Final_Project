@@ -177,7 +177,50 @@ def fig_jj05_views():
     fig.savefig(OUT / "jj05_views.png", dpi=200)
 
 
+def fig_self_test():
+    """Self-filmed video: one frame per part (skeleton) + true segments vs GRU predictions (seed 42)."""
+    import csv
+    from p10_self_test import CLIPS, VIDEO, KEYPOINTS, hide_face
+    fps = float(np.load(KEYPOINTS)["fps"])
+    low = lambda lo, hi: (lambda sk: max([f for f in sk if lo * fps <= f <= hi * fps],
+                                         key=lambda f: sk[f][23, 1] + sk[f][24, 1]))
+    arms_up = lambda lo, hi: (lambda sk: min([f for f in sk if lo * fps <= f <= hi * fps],
+                                             key=lambda f: sk[f][15, 1] + sk[f][16, 1]))
+    panels = [("jumping_jack", arms_up(4, 10), "점핑잭 (정면)"),
+              ("squat", low(19.5, 25.5), "스쿼트 (측면)"),
+              ("lunge", low(27, 36), "런지 (측면)"),
+              ("squat", low(36.5, 44), "스쿼트 (정면)")]
+    fig = plt.figure(figsize=(10, 5.6))
+    gs = fig.add_gridspec(2, 4, height_ratios=[3.2, 1])
+    for k, (cls, pick, title) in enumerate(panels):
+        img, f = frame_with_skeleton(VIDEO, KEYPOINTS, pick, COL[cls])
+        hide_face(img, image_landmarks(KEYPOINTS)[f])                   # the author's face is not shown
+        img = crop_person(img, image_landmarks(KEYPOINTS)[f], pad=0.08, aspect=1.35)
+        ax = fig.add_subplot(gs[0, k])
+        ax.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+        ax.set_title(f"{title}\n{f / fps:.1f}초", fontsize=11)
+        ax.axis("off")
+    ax = fig.add_subplot(gs[1, :])
+    for name, (cls, a, b, _) in CLIPS.items():
+        ax.barh(1, b - a, left=a, color=COL[cls], height=0.7)
+        with open(ROOT / "results" / "final_test_self" / f"{name}_timeline.csv") as fh:
+            for r in csv.DictReader(fh):
+                c = a + float(r["start_s"]) + 1.0                       # window centre
+                ax.barh(0, 0.5, left=c - 0.25, color=COL[r["pred"]], height=0.7)
+    ax.set_yticks([1, 0], ["실제", "예측 (GRU)"])
+    ax.set_xlim(0, 47)
+    ax.set_xlabel("영상 시간 (초)   주황 = 점핑잭, 파랑 = 런지, 초록 = 스쿼트, 빈칸 = 운동 아님 / 창 없음")
+    for sp in ["left", "bottom"]:
+        ax.spines[sp].set_visible(False)
+    ax.tick_params(left=False)
+    fig.tight_layout()
+    fig.savefig(OUT / "self_test.png", dpi=200)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--self"]:          # only the self-filmed figure
+        fig_self_test()
+        sys.exit()
     fig_class_examples()
     fig_foot_features()
     fig_segments()
@@ -186,4 +229,5 @@ if __name__ == "__main__":
     demo_frames([9.0], "demo_correct.png", crop_video=False)
     demo_frames([92.4], "demo_wrong.png", crop_video=False)
     demo_frames([73.8, 80.2, 86.2, 92.4], "squat_t03_failures.png")
+    fig_self_test()
     print("saved to", OUT)

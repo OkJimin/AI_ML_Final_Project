@@ -1,5 +1,6 @@
 """
-Demo video: the final model on the independent test videos, with labels drawn on every frame.
+Demo video: the final model on the independent test videos and the self-filmed video,
+with labels drawn on every frame.
 
     python scripts/p7_demo_video.py            # -> results/demo/demo.mp4 (1280x720, 30 fps, no audio)
 
@@ -12,7 +13,9 @@ image border) are shown as "no prediction".
 Layout: video with the 2D skeleton on the left, a panel on the right (true label, prediction,
 class probabilities) and a strip at the bottom with the true label and the prediction over the shown part;
 wrong frames get a red border.
-The last three parts (squat_t03) contain the failures found in the final test.
+The squat_t03 parts contain the failures found in the final test. The last four parts are the
+self-filmed video (scripts/p10_self_test.py, data/self_videos/self_01.mp4); the face is pixelated
+in every frame (also in the blurred background).
 Following the course guide, the video carries no model explanation, only the class names.
 """
 
@@ -32,6 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from p2_create_dataset import TARGET_FPS, SEGMENTS   # noqa: E402
 from p4_predict import predict, DEFAULT_CKPT          # noqa: E402
 from p5_smoothing import frame_probs                  # noqa: E402
+import p10_self_test as selfvid                       # noqa: E402
 
 OUT = ROOT / "results" / "demo" / "demo.mp4"
 W, H, FPS = 1280, 720, 30
@@ -52,6 +56,10 @@ PARTS = [                     # (clip, start s, end s); the last three parts con
     ("squat_t03", 8.5, 20.5),
     ("squat_t03", 43.0, 50.0),
     ("squat_t03", 69.0, 76.8),
+    ("jumping_jack_s01", 0.0, 14.8),                  # self-filmed: times inside each clip
+    ("squat_s01", 0.0, 7.0),
+    ("lunge_s01", 0.0, 10.3),
+    ("squat_s02", 0.0, 7.5),
 ]
 CLASS_OF = lambda clip: clip.rsplit("_", 1)[0]          # noqa: E731
 
@@ -67,15 +75,19 @@ def font(size, bold=False):
 
 def load_clip(clip):
     cls = CLASS_OF(clip)
-    path = ROOT / "data" / "test_processed" / cls / f"{clip}_refined.npy"
+    self_clip = clip in selfvid.CLIPS
+    folder = "self_processed" if self_clip else "test_processed"
+    path = ROOT / "data" / folder / cls / f"{clip}_refined.npy"
     _, prob, start_s, names = predict(path, DEFAULT_CKPT)
     fp = frame_probs(prob, np.round(np.asarray(start_s) * TARGET_FPS).astype(int), 60)
-    kp = np.load(ROOT / "data" / "test_keypoints" / cls / f"{clip}.npz")
+    # self-filmed clips are cut from one video: skeleton of the whole video, times shifted by the clip start
+    kp = np.load(selfvid.KEYPOINTS if self_clip else ROOT / "data" / "test_keypoints" / cls / f"{clip}.npz")
     skel = {}
     for row in kp["image"]:
         skel.setdefault(int(row[0]), np.zeros((33, 3)))[int(row[1])] = (row[2], row[3], row[5])
-    return {"cls": cls, "names": names, "fp": fp, "skel": skel,
-            "video": ROOT / "data" / "test_videos" / cls / f"{clip}.mp4"}
+    return {"cls": cls, "names": names, "fp": fp, "skel": skel, "self": self_clip,
+            "offset": selfvid.CLIPS[clip][1] if self_clip else 0.0,
+            "video": selfvid.VIDEO if self_clip else ROOT / "data" / "test_videos" / cls / f"{clip}.mp4"}
 
 
 EDGES = [(11, 12), (11, 13), (13, 15), (12, 14), (14, 16), (11, 23), (12, 24), (23, 24),
@@ -134,16 +146,20 @@ def render_part(clip, t0, t1, caption, c, writer):
     n_pred = sum(s is not None for s in strip)
     n_ok = sum(s == true for s in strip)
 
-    cap.set(cv2.CAP_PROP_POS_FRAMES, int(t0 * src_fps))
-    src_idx, frame = int(t0 * src_fps) - 1, None
+    off = c["offset"]                                  # clip start inside the source video (self-filmed)
+    cap.set(cv2.CAP_PROP_POS_FRAMES, int((off + t0) * src_fps))
+    src_idx, frame = int((off + t0) * src_fps) - 1, None
     for k in range(n_out):
         t = t0 + k / FPS
-        want = int(t * src_fps)
+        want = int((off + t) * src_fps)
         while src_idx < want:
             ok, f = cap.read()
             if not ok:
                 break
             frame, src_idx = f, src_idx + 1
+            if c["self"]:                              # pixelate the face before anything else uses the frame
+                near = min(c["skel"], key=lambda i: abs(i - src_idx))
+                selfvid.hide_face(frame, c["skel"][near])
         canvas = np.full((H, W, 3), 20, np.uint8)
         if frame is not None:
             # blurred, darkened copy of the frame fills the letterbox (portrait clips)
@@ -169,7 +185,7 @@ def render_part(clip, t0, t1, caption, c, writer):
         x, pw = PANEL_X + 24, W - PANEL_X - 48
         d.rectangle([PANEL_X, 0, W, H - STRIP_H], fill=(32, 34, 40))
         d.text((x, 18), clip, font=font(18, True), fill=(200, 200, 200))
-        d.text((W - 24, 18), f"{t:5.1f} s", font=font(18), fill=(150, 150, 150), anchor="ra")
+        d.text((W - 24, 18), f"{off + t:5.1f} s", font=font(18), fill=(150, 150, 150), anchor="ra")
         d.line([(x, 52), (x + pw, 52)], fill=(60, 62, 70), width=1)
 
         d.text((x, 66), "정답", font=font(17), fill=(150, 150, 150))
@@ -261,7 +277,8 @@ def main():
         if clip not in cache:
             cache[clip] = load_clip(clip)
         print(f"{clip} {t0}-{t1} s")
-        render_part(clip, t0, t1, f"테스트 영상 · {clip}", cache[clip], writer)
+        kind = "본인 촬영 영상" if cache[clip]["self"] else "테스트 영상"
+        render_part(clip, t0, t1, f"{kind} · {clip}", cache[clip], writer)
     writer.close()
     print(f"Saved {OUT}  ({writer.frames / FPS:.1f} s)")
 

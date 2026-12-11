@@ -221,9 +221,9 @@ squat 237 / 288 (40 → jumping jack, 11 → lunge).
 
 Final model for the demo: `checkpoints/final_refined_body_2s_gru.pth` (seed 42; `p4_predict.py` default).
 
-Demo video: `results/demo/demo.mp4` (1:37, `scripts/p7_demo_video.py`). It shows the 6 test clips with the
+Demo video: `results/demo/demo.mp4` (2:16, `scripts/p7_demo_video.py`). It shows the 6 test clips with the
 skeleton, true label, prediction and class probabilities on every frame, and a prediction timeline;
-the last part shows the squat_t03 failures. No model explanation in the video (course rule). Predictions are offline (a 2 s window looks ~1 s ahead).
+then the squat_t03 failures, and at the end the self-filmed clips (section 9, face pixelated). No model explanation in the video (course rule). Predictions are offline (a 2 s window looks ~1 s ahead).
 
 ## 8. Baseline MLP on the final setting (2026-12-10)
 
@@ -248,6 +248,40 @@ flatten → 128 → 64 → 3). Same data (refined_body_2s), same training (40 ep
 Figures: `results/confusion_matrix.png`, `results/confusion_matrix_baseline.png` (`scripts/p8_figures.py`).
 Logs: `baseline_mlp_3seeds.txt`, `results/final_test_mlp/`.
 
+## 9. Self-filmed video (2026-12-12)
+
+One 47 s phone video of the author (1080×1920, 24 fps; indoor hall, winter jacket) in one take:
+jumping jacks, squats seen from the side, lunges (side view), squats facing the camera.
+Person, room, camera and clothes are all new to the model. `scripts/p10_self_test.py` cuts it into
+four clips with segments from the frames and motion curves (walking in and out removed).
+Evaluation: the unchanged frozen setup (`p6_final_test.py --self`, same training run, 3 seeds);
+nothing was tuned on this video.
+
+| clip | time | view | windows | GRU frame acc | MLP frame acc |
+|---|---|---|---|---|---|
+| jumping_jack_s01 | 3.8–18.6 s | front | 26 | **1.00** | 1.00 |
+| squat_s01 | 19.0–26.0 s | side | 10 | **1.00** | 1.00 |
+| lunge_s01 | 26.0–36.3 s | side | 17 | **1.00** | 1.00 |
+| squat_s02 | 36.5–44.0 s | front | 11 | **1.00** | 0.93 |
+| all (frame acc, k = 5) | | | 64 | **1.000 ± 0.000** | 0.987 ± 0.013 |
+
+Clip-level prediction (mean probability): 4 / 4 for both models.
+
+- **Label correction.** In the first pass 19–26 s was labelled as lunges facing the camera, from the
+  contact sheet (the feet look staggered). The author, who performed it, says these are squats filmed
+  from the side; the knee curves agree (both knees bend together to ≈ 105°, unlike the alternating
+  lunges after 27 s). The first evaluation with the wrong label gave lunge 0.56 (those windows were
+  predicted squat, i.e. correctly). The labels now follow what was performed; segment times are unchanged
+  except the squat / lunge cut at 26.0 s, in the standing pause 25.2–27 s.
+- The GRU is correct on every window, including a side-view squat (a squat seen as in the training
+  data) and a front-view shallow squat in a bulky jacket (a view the training data barely has).
+- The MLP misses part of the front-view squat (squat_s02: 18 % of windows → jumping jack), the same
+  arm-position confusion as squat_t03 in section 7.
+- Only one person and 64 windows: this checks that the model works on new footage, not a second
+  accuracy estimate.
+
+Results: `results/final_test_self/`, `results/final_test_mlp_self/`.
+
 ## What sections 1–2 said
 
 - **Yaw-rotation augmentation is the largest effect** (window accuracy rises in 17 of 18 seed-42 pairs, by up to +17 points; the exception is target_xyz GRU).
@@ -261,7 +295,6 @@ Logs: `baseline_mlp_3seeds.txt`, `results/final_test_mlp/`.
 
 ## Open issues
 
-- Only 1 video per class per fold, so the numbers are noisy; the planned independent test videos
-  (1–2 per class, new channels) are still needed for the final score.
+- Only 1 video per class per fold, so the numbers are noisy (independent test: section 7; self-filmed: section 9).
 - The default checkpoint is selected by best epoch on fold 0, so its "best validation accuracy" is optimistic;
   use the CV numbers above.
